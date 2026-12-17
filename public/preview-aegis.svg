@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070d1f" />
+      <stop offset="100%" stop-color="#111836" />
+    </linearGradient>
+    <linearGradient id="cyanPurp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f5ff" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="420" rx="20" fill="url(#bg)" />
+  <rect x="1.5" y="1.5" width="797" height="417" rx="18.5" stroke="#00f5ff" stroke-opacity="0.25" stroke-width="2" />
+
+  <!-- Subtle Grid -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 70 H800 M0 140 H800 M0 210 H800 M0 280 H800 M0 350 H800" />
+    <path d="M100 0 V420 M200 0 V420 M300 0 V420 M400 0 V420 M500 0 V420 M600 0 V420 M700 0 V420" />
+  </g>
+
+  <!-- Header Bar -->
+  <rect x="32" y="28" width="736" height="48" rx="12" fill="#0b132b" stroke="#00f5ff" stroke-opacity="0.3" />
+  <circle cx="58" cy="52" r="7" fill="#00f5ff" filter="url(#glow)" />
+  <text x="78" y="57" fill="#e2e8f0" font-family="sans-serif" font-size="16" font-weight="700">AEGIS AI // CHURN INTELLIGENCE PIPELINE</text>
+  <rect x="615" y="39" width="134" height="26" rx="13" fill="#00f5ff" fill-opacity="0.14" stroke="#00f5ff" stroke-opacity="0.5" />
+  <text x="682" y="56" text-anchor="middle" fill="#00f5ff" font-family="monospace" font-size="12" font-weight="600">XGBoost Active</text>
+
+  <!-- Left Card: Model Benchmark -->
+  <rect x="32" y="96" width="420" height="292" rx="16" fill="#0b132b" stroke="#a855f7" stroke-opacity="0.35" />
+  <text x="56" y="130" fill="#94a3b8" font-family="monospace" font-size="12">MODEL BENCHMARK (ACCURACY &amp; ROC-AUC)</text>
+
+  <!-- Logistic Regression Bar -->
+  <text x="56" y="172" fill="#cbd5e1" font-family="sans-serif" font-size="14">Logistic Regression</text>
+  <rect x="56" y="184" width="360" height="14" rx="7" fill="#1e293b" />
+  <rect x="56" y="184" width="248" height="14" rx="7" fill="#64748b" />
+  <text x="416" y="172" text-anchor="end" fill="#94a3b8" font-family="monospace" font-size="13">Baseline</text>
+
+  <!-- Random Forest Bar -->
+  <text x="56" y="236" fill="#cbd5e1" font-family="sans-serif" font-size="14">Random Forest</text>
+  <rect x="56" y="248" width="360" height="14" rx="7" fill="#1e293b" />
+  <rect x="56" y="248" width="275" height="14" rx="7" fill="#a855f7" />
+  <text x="416" y="236" text-anchor="end" fill="#c084fc" font-family="monospace" font-size="13">Strong Ensemble</text>
+
+  <!-- XGBoost Winner Bar -->
+  <text x="56" y="300" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="700">XGBoost (Best Model)</text>
+  <rect x="56" y="312" width="360" height="16" rx="8" fill="#1e293b" />
+  <rect x="56" y="312" width="318" height="16" rx="8" fill="url(#cyanPurp)" filter="url(#glow)" />
+  <text x="416" y="300" text-anchor="end" fill="#00f5ff" font-family="monospace" font-size="14" font-weight="700">81% Acc | 0.86 AUC</text>
+
+  <!-- Pipeline Pills -->
+  <text x="56" y="362" fill="#94a3b8" font-family="monospace" font-size="11">Preprocess  -&gt;  Feature Eng  -&gt;  Train/Eval  -&gt;  Flask Real-time API</text>
+
+  <!-- Right Top Card: KPI 1 -->
+  <rect x="472" y="96" width="296" height="136" rx="16" fill="#0b132b" stroke="#00f5ff" stroke-opacity="0.35" />
+  <text x="496" y="130" fill="#94a3b8" font-family="monospace" font-size="12">MODEL ACCURACY</text>
+  <text x="496" y="190" fill="#00f5ff" font-family="sans-serif" font-size="52" font-weight="800" filter="url(#glow)">81%</text>
+  <text x="632" y="186" fill="#cbd5e1" font-family="sans-serif" font-size="13">XGBoost Classifier</text>
+
+  <!-- Right Bottom Card: KPI 2 + ROC Curve -->
+  <rect x="472" y="252" width="296" height="136" rx="16" fill="#0b132b" stroke="#ec4899" stroke-opacity="0.35" />
+  <text x="496" y="286" fill="#94a3b8" font-family="monospace" font-size="12">ROC-AUC SCORE</text>
+  <text x="496" y="346" fill="#ec4899" font-family="sans-serif" font-size="48" font-weight="800" filter="url(#glow)">0.86</text>
+  <!-- Mini ROC Curve -->
+  <path d="M625 362 L740 282" stroke="#475569" stroke-dasharray="4 4" stroke-width="1.5" />
+  <path d="M625 362 Q645 288 740 282" stroke="#00f5ff" stroke-width="3" fill="none" filter="url(#glow)" />
+</svg>

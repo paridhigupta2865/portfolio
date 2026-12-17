@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="800" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07111e" />
+      <stop offset="100%" stop-color="#140c29" />
+    </linearGradient>
+    <filter id="glow2" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="420" rx="20" fill="url(#bg2)" />
+  <rect x="1.5" y="1.5" width="797" height="417" rx="18.5" stroke="#a855f7" stroke-opacity="0.3" stroke-width="2" />
+
+  <!-- Top Bar -->
+  <rect x="32" y="28" width="736" height="48" rx="12" fill="#0d152a" stroke="#a855f7" stroke-opacity="0.35" />
+  <circle cx="58" cy="52" r="7" fill="#a855f7" filter="url(#glow2)" />
+  <text x="78" y="57" fill="#f1f5f9" font-family="sans-serif" font-size="16" font-weight="700">SANSKRITI SETU // HERITAGE &amp; TOURISM PLATFORM</text>
+  <rect x="572" y="39" width="176" height="26" rx="13" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.55" />
+  <text x="660" y="56" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="12" font-weight="600">44 UNESCO Sites</text>
+
+  <!-- Left Map Panel (Leaflet/OSM Inspired) -->
+  <rect x="32" y="96" width="440" height="292" rx="16" fill="#0a1324" stroke="#00f5ff" stroke-opacity="0.35" />
+  <text x="54" y="128" fill="#94a3b8" font-family="monospace" font-size="12">INTERACTIVE LEAFLET.JS / OPENSTREETMAP</text>
+
+  <!-- Stylized Map Roads & Heritage Nodes -->
+  <path d="M70 330 C130 270, 175 290, 225 220 C270 165, 340 190, 420 140" stroke="#00f5ff" stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="6 5" />
+  <path d="M120 160 C190 210, 240 290, 355 320" stroke="#a855f7" stroke-opacity="0.35" stroke-width="2.5" />
+
+  <!-- Heritage Pins -->
+  <g filter="url(#glow2)">
+    <circle cx="135" cy="180" r="8" fill="#00f5ff" />
+    <circle cx="225" cy="220" r="9" fill="#ec4899" />
+    <circle cx="315" cy="175" r="8" fill="#a855f7" />
+    <circle cx="355" cy="310" r="8" fill="#10b981" />
+    <circle cx="160" cy="315" r="7" fill="#00f5ff" />
+  </g>
+  <text x="150" y="176" fill="#e2e8f0" font-family="sans-serif" font-size="11">Jaipur</text>
+  <text x="240" y="216" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="700">Taj Mahal</text>
+  <text x="330" y="171" fill="#e2e8f0" font-family="sans-serif" font-size="11">Khajuraho</text>
+  <text x="370" y="314" fill="#e2e8f0" font-family="sans-serif" font-size="11">Hampi</text>
+  <text x="174" y="319" fill="#e2e8f0" font-family="sans-serif" font-size="11">Ajanta</text>
+
+  <rect x="54" y="346" width="180" height="24" rx="8" fill="#0f172a" stroke="#334155" />
+  <text x="144" y="362" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="11">42+ Sites Indexed</text>
+
+  <!-- Right Panel: Gemini AI Itinerary -->
+  <rect x="492" y="96" width="276" height="144" rx="16" fill="#0d152a" stroke="#a855f7" stroke-opacity="0.4" />
+  <text x="514" y="128" fill="#c084fc" font-family="monospace" font-size="12" font-weight="600">GOOGLE GEMINI AI</text>
+  <text x="514" y="156" fill="#f1f5f9" font-family="sans-serif" font-size="15" font-weight="700">Personalized Itineraries</text>
+  <rect x="514" y="172" width="232" height="12" rx="6" fill="#1e293b" />
+  <rect x="514" y="172" width="190" height="12" rx="6" fill="#a855f7" fill-opacity="0.65" />
+  <rect x="514" y="194" width="232" height="12" rx="6" fill="#1e293b" />
+  <rect x="514" y="194" width="150" height="12" rx="6" fill="#00f5ff" fill-opacity="0.65" />
+  <text x="514" y="226" fill="#94a3b8" font-family="monospace" font-size="11">Session Auth + Favorites</text>
+
+  <!-- Right Panel Bottom: Live Weather & Deploy -->
+  <rect x="492" y="256" width="276" height="132" rx="16" fill="#0d152a" stroke="#10b981" stroke-opacity="0.35" />
+  <text x="514" y="288" fill="#34d399" font-family="monospace" font-size="12" font-weight="600">OPEN-METEO LIVE API</text>
+  <text x="514" y="330" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="800">Live Weather</text>
+  <text x="514" y="362" fill="#94a3b8" font-family="monospace" font-size="11">Flask + SQLAlchemy + MySQL</text>
+</svg>

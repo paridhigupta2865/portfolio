@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Default body transition for smooth Light / Dark mode switching */
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Clean custom scrollbar inside OS windows */
+.os-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.os-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.os-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+.dark .os-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.3);
+}
+
+/* Subtle 3D perspective container for gentle window/card tilt */
+.perspective-3d {
+  perspective: 1100px;
+}
+
+/* Gentle floating animation for sky clouds */
+@keyframes floatCloud {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(24px);
+  }
+}
+
+.cloud-float-slow {
+  animation: floatCloud 18s ease-in-out infinite;
+}
+
+.cloud-float-slower {
+  animation: floatCloud 26s ease-in-out infinite reverse;
+}
+
+/* React Flow controls styling for Light & Dark modes */
+.react-flow__controls {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(148, 163, 184, 0.4) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+}
+
+.dark .react-flow__controls {
+  background: rgba(15, 23, 42, 0.9) !important;
+  border: 1px solid rgba(56, 189, 248, 0.3) !important;
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2) !important;
+  fill: #334155 !important;
+}
+
+.dark .react-flow__controls-button {
+  fill: #e2e8f0 !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}

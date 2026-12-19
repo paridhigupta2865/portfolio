@@ -14,11 +14,12 @@ export const PROFILE = {
   //         paridhi-os-portfolio/public/paridhi.jpg
   // Step 2: Change `avatarPath` below to '/paridhi.jpg' (keep the leading "/")
   // ============================================================================
+
+  tagline: 'CSE Undergrad @ NIT Delhi • ML Researcher • Full-Stack Developer',
+  bio: 'Computer Science and Engineering undergraduate at the National Institute of Technology Delhi (2024–2028). Passionate about building end-to-end machine learning pipelines, full-stack web platforms, and AI systems for public health and cultural discovery.',
   avatarPath: '/paridhi.jpeg',
   avatarFallback: '/profile-photo-placeholder.svg',
   resumeDriveUrl: 'https://drive.google.com/uc?export=download&id=1MUDOi4K7N5z3YcSAZ9KRg8a_dA_0Spna',
-  tagline: 'CSE Undergrad @ NIT Delhi • ML Researcher • Full-Stack Developer',
-  bio: 'Computer Science and Engineering undergraduate at the National Institute of Technology Delhi (2024–2028). Passionate about building end-to-end machine learning pipelines, full-stack web platforms, and AI systems for public health and cultural discovery.',
   email: 'paridhigupta285@gmail.com',
   phone: '+91 9882813565',
   linkedin: 'https://www.linkedin.com/in/paridhi-gupta-021099360/',
@@ -42,6 +43,7 @@ export const PROFILE = {
       'Discrete Mathematics',
     ],
   },
+
 };
 
 export const EXPERIENCE = [

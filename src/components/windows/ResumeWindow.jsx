@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Mail, Phone, Github, Linkedin, Award } from 'lucide-react';
+import { ExternalLink, Mail, Phone, Github, Linkedin, Award, Download } from 'lucide-react';
 import {
   PROFILE,
   EXPERIENCE,
@@ -36,7 +36,20 @@ export default function ResumeWindow() {
             <Github className="h-3.5 w-3.5" /> GitHub
           </a>
         </div>
+        {/*Download Button */}
+        <div className="mt-3 flex justify-center">
+          <a
+            href={PROFILE.resumeDriveUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-2.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-sky-700 dark:bg-cyan-500/20 dark:text-cyan-200 dark:ring-1 dark:ring-cyan-400/50 dark:hover:bg-cyan-500/30"
+          >
+            <Download className="h-2.5 w-2.5" />
+            Download PDF
+          </a>
+        </div>
       </div>
+
 
       {/* Education */}
       <section className="space-y-1.5">

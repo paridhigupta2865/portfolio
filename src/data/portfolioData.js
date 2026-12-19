@@ -26,7 +26,7 @@ export const PROFILE = {
     institution: 'National Institute of Technology Delhi',
     degree: 'Bachelor of Technology — Computer Science and Engineering',
     duration: 'Aug 2024 – Aug 2028',
-    cgpa: '7.58',
+    cgpa: '7.62',
     coursework: [
       'Data Structures & Algorithms',
       'Operating Systems',

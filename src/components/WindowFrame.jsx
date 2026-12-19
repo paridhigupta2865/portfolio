@@ -22,6 +22,7 @@ export default function WindowFrame({
   accent = 'cyan',
   defaultPos = { x: 160, y: 60 },
   width = 660,
+  height,
   zIndex = 20,
   isFocused = false,
   isMinimized = false,
@@ -78,7 +79,9 @@ export default function WindowFrame({
               : 'border-slate-300 dark:border-slate-700/80 shadow-lg'
           }`}
           style={{
-            height: fullScreenMode ? 'calc(100vh - 76px)' : 'min(74vh, 560px)',
+            height: isMaximized
+              ? 'calc(100vh - 76px)'
+              : height || (isMobile ? 'calc(100vh - 76px)' : 'min(74vh, 560px)'),
           }}
         >
           {/* Classic-inspired clean OS Titlebar */}

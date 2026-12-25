@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <defs>
+    <linearGradient id="bgSc" x1="0" y1="0" x2="800" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060c1f" />
+      <stop offset="100%" stop-color="#111a38" />
+    </linearGradient>
+    <filter id="glowSc" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="420" rx="20" fill="url(#bgSc)" />
+  <rect x="1.5" y="1.5" width="797" height="417" rx="18.5" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="2" />
+
+  <!-- Header -->
+  <rect x="32" y="28" width="736" height="48" rx="12" fill="#0b132b" stroke="#38bdf8" stroke-opacity="0.35" />
+  <circle cx="58" cy="52" r="7" fill="#38bdf8" filter="url(#glowSc)" />
+  <text x="78" y="57" fill="#f1f5f9" font-family="sans-serif" font-size="16" font-weight="700">SUPPLYCHAIN SENTINEL // AI RISK INTELLIGENCE</text>
+  <rect x="572" y="39" width="176" height="26" rx="13" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.55" />
+  <text x="660" y="56" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="11.5" font-weight="600">ML + SHAP + RAG</text>
+
+  <!-- Left: Dependency Graph -->
+  <rect x="32" y="96" width="420" height="292" rx="16" fill="#0a1324" stroke="#6366f1" stroke-opacity="0.35" />
+  <text x="54" y="128" fill="#94a3b8" font-family="monospace" font-size="11.5">CASCADING DEPENDENCY GRAPH (22 NODES • 14 EDGES)</text>
+
+  <path d="M120 190 L240 240 L360 185 M240 240 L170 320 M240 240 L345 315" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2.2" />
+  <circle cx="120" cy="190" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" />
+  <circle cx="240" cy="240" r="18" fill="#0f172a" stroke="#f43f5e" stroke-width="2.5" filter="url(#glowSc)" />
+  <circle cx="360" cy="185" r="14" fill="#0f172a" stroke="#10b981" stroke-width="2.5" />
+  <circle cx="170" cy="320" r="13" fill="#0f172a" stroke="#a855f7" stroke-width="2.5" />
+  <circle cx="345" cy="315" r="13" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" />
+
+  <text x="120" y="166" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="11">Tier-1</text>
+  <text x="240" y="212" text-anchor="middle" fill="#fda4af" font-family="sans-serif" font-size="11.5" font-weight="700">Risk Hub</text>
+  <text x="360" y="162" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="11">Logistics</text>
+  <text x="54" y="366" fill="#94a3b8" font-family="monospace" font-size="11">BFS Cascade • Z-Score Anomalies • 384-d HNSW RAG</text>
+
+  <!-- Right KPIs -->
+  <rect x="472" y="96" width="296" height="136" rx="16" fill="#0b132b" stroke="#38bdf8" stroke-opacity="0.35" />
+  <text x="496" y="128" fill="#94a3b8" font-family="monospace" font-size="11.5">MODEL METRICS (XGBOOST + SHAP)</text>
+  <text x="496" y="178" fill="#38bdf8" font-family="sans-serif" font-size="40" font-weight="800" filter="url(#glowSc)">0.8025</text>
+  <text x="646" y="174" fill="#cbd5e1" font-family="sans-serif" font-size="13">ROC-AUC</text>
+  <text x="496" y="210" fill="#34d399" font-family="monospace" font-size="12">80.38% Precision • 76.62% F1</text>
+
+  <rect x="472" y="252" width="296" height="136" rx="16" fill="#0b132b" stroke="#a855f7" stroke-opacity="0.35" />
+  <text x="496" y="284" fill="#94a3b8" font-family="monospace" font-size="11.5">PRODUCTION BACKEND</text>
+  <text x="496" y="332" fill="#c084fc" font-family="sans-serif" font-size="36" font-weight="800">2.26 ms</text>
+  <text x="650" y="328" fill="#cbd5e1" font-family="sans-serif" font-size="12.5">Inference</text>
+  <text x="496" y="364" fill="#94a3b8" font-family="monospace" font-size="11.5">35 FastAPI Routes • 23 Pytest Pass</text>
+</svg>

@@ -1,13 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Cpu, Award, ExternalLink } from 'lucide-react';
-import { SKILLS, CERTIFICATIONS } from '../../data/portfolioData';
+import { Cpu, Award, ExternalLink, Compass } from 'lucide-react';
+import { SKILLS, EXPERTISE, CERTIFICATIONS } from '../../data/portfolioData';
 
 /**
  * SkillsWindow.jsx
  * ----------------
- * Clean categorized skills + Coursera certification link,
- * adapted for both Light and Dark modes.
+ * Displays:
+ * 1. Core Areas of Expertise
+ * 2. Technical Skills & Tech Stack across 14 categories
+ * 3. Verified Coursera Certification
  */
 const ACCENT_PILL = {
   cyan: 'border-sky-200 bg-sky-50 text-sky-800 dark:border-cyan-400/35 dark:bg-cyan-400/10 dark:text-cyan-200',
@@ -23,20 +25,39 @@ export default function SkillsWindow() {
         <Cpu className="h-5 w-5 text-indigo-600 dark:text-pink-400" />
         <div>
           <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
-            Technical Arsenal
+            Technical Skills &amp; Core Expertise
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Languages, ML frameworks, databases, and engineering tools
+            Full-stack engineering, AI/ML, computer vision, RAG, IoT, and quantum tools
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+      {/* Core Areas of Expertise */}
+      <div className="space-y-2 rounded-xl border border-indigo-200/80 bg-indigo-50/60 p-3.5 dark:border-purple-400/30 dark:bg-purple-500/10">
+        <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-700 dark:text-purple-300">
+          <Compass className="h-3.5 w-3.5" />
+          Core Areas of Expertise
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {EXPERTISE.map((area) => (
+            <span
+              key={area}
+              className="rounded-lg border border-indigo-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-800 dark:border-purple-400/30 dark:bg-slate-900/70 dark:text-slate-200"
+            >
+              {area}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* 14 Technical Skill Categories */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {SKILLS.map((group) => (
           <motion.div
             key={group.category}
             whileHover={{ y: -2 }}
-            className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/70"
+            className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-slate-800/70"
           >
             <h3 className="font-display text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
               {group.category}
@@ -45,7 +66,7 @@ export default function SkillsWindow() {
               {group.items.map((skill) => (
                 <span
                   key={skill}
-                  className={`rounded-md border px-2.5 py-1 font-mono text-[11px] ${
+                  className={`rounded-md border px-2 py-0.5 font-mono text-[10.5px] ${
                     ACCENT_PILL[group.accent] || ACCENT_PILL.cyan
                   }`}
                 >
@@ -57,6 +78,7 @@ export default function SkillsWindow() {
         ))}
       </div>
 
+      {/* Verified Certifications */}
       <div className="space-y-2">
         <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
           Verified Certification

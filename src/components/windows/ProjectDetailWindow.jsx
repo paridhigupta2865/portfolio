@@ -1,13 +1,22 @@
 import React from 'react';
-import { ExternalLink, Github, CheckCircle2, Layers } from 'lucide-react';
+import {
+  ExternalLink,
+  Github,
+  CheckCircle2,
+  Layers,
+  Sparkles,
+  BookOpen,
+  Info,
+} from 'lucide-react';
 import { PROJECTS } from '../../data/portfolioData';
 
 /**
  * ProjectDetailWindow.jsx
  * -----------------------
- * Displays an Individual Project Window (`Aegis AI` or `Sanskriti Setu`)
- * with preview banner, KPIs, architecture highlights, tech stack,
- * GitHub link, and deployed Live Demo link.
+ * Displays an Individual Project Inspector window with:
+ * - Visual SVG preview banner
+ * - Overview, GitHub & Live Demo links
+ * - Key metrics, Key Highlights, Core Features, How to Use, Tech Stack, and Scope
  */
 export default function ProjectDetailWindow({ projectId }) {
   const project = PROJECTS.find((p) => p.id === projectId);
@@ -18,6 +27,7 @@ export default function ProjectDetailWindow({ projectId }) {
 
   return (
     <div className="space-y-5">
+      {/* Preview Banner */}
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-950 shadow-sm dark:border-slate-700">
         <img
           src={project.image}
@@ -26,11 +36,11 @@ export default function ProjectDetailWindow({ projectId }) {
         />
       </div>
 
-      {/* Title + External Links */}
+      {/* Title + GitHub & Live Demo Buttons */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
         <div>
           <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-600 dark:text-cyan-300">
-            {project.date} • Featured Project
+            {project.date} • Project Overview
           </span>
           <h2 className="mt-0.5 font-display text-lg font-bold text-slate-900 dark:text-white">
             {project.title}
@@ -65,7 +75,7 @@ export default function ProjectDetailWindow({ projectId }) {
         </div>
       </div>
 
-      {/* Metrics */}
+      {/* Key Metrics */}
       <div className="grid grid-cols-3 gap-2.5">
         {project.metrics.map((metric) => (
           <div
@@ -82,20 +92,52 @@ export default function ProjectDetailWindow({ projectId }) {
         ))}
       </div>
 
-      {/* Highlights */}
-      <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Architecture & Implementation
-        </p>
-        <ul className="space-y-2">
-          {project.highlights.map((item, index) => (
-            <li key={index} className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-200">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-              <span className="leading-relaxed">{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* Key Highlights */}
+      {project.highlights?.length > 0 && (
+        <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Key Highlights
+          </p>
+          <ul className="space-y-1.5">
+            {project.highlights.map((item, index) => (
+              <li key={index} className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-200">
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                <span className="leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Core Features */}
+      {project.features?.length > 0 && (
+        <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800/45">
+          <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-indigo-600 dark:text-purple-300">
+            <Sparkles className="h-3.5 w-3.5" />
+            Core Features
+          </div>
+          <ul className="list-disc space-y-1.5 pl-4 text-xs text-slate-700 dark:text-slate-200">
+            {project.features.map((feat, index) => (
+              <li key={index} className="leading-relaxed">
+                {feat}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* How to Use */}
+      {project.howToUse && (
+        <div className="space-y-1.5 rounded-xl border border-sky-200/80 bg-sky-50/70 p-3.5 dark:border-cyan-400/25 dark:bg-cyan-950/25">
+          <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-700 dark:text-cyan-300">
+            <BookOpen className="h-3.5 w-3.5" />
+            How to Use
+          </div>
+          <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+            {project.howToUse}
+          </p>
+        </div>
+      )}
 
       {/* Tech Stack */}
       <div className="space-y-2">
@@ -103,17 +145,28 @@ export default function ProjectDetailWindow({ projectId }) {
           <Layers className="h-3.5 w-3.5 text-indigo-600 dark:text-purple-400" />
           Tech Stack
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {project.techStack.map((tech) => (
             <span
               key={tech}
-              className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-1 font-mono text-xs text-sky-800 dark:border-cyan-400/30 dark:bg-cyan-400/10 dark:text-cyan-200"
+              className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 font-mono text-[11px] text-sky-800 dark:border-cyan-400/30 dark:bg-cyan-400/10 dark:text-cyan-200"
             >
               {tech}
             </span>
           ))}
         </div>
       </div>
+
+      {/* Optional Project Scope Note */}
+      {project.scope && (
+        <div className="flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+          <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" />
+          <span>
+            <strong className="text-slate-700 dark:text-slate-300">Project Scope:</strong>{' '}
+            {project.scope}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

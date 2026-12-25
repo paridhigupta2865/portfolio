@@ -29,7 +29,7 @@ import { WINDOW_META } from '../data/portfolioData';
 const QUICK_MENU_ITEMS = [
   { id: 'about', label: 'About Me', icon: User },
   { id: 'projects', label: 'Projects Folder', icon: FolderGit2 },
-  { id: 'resume', label: 'Resume Viewer', icon: FileText },
+  { id: 'resume-prompt', label: 'Resume (CV.pdf)', icon: FileText },
   { id: 'skills', label: 'Skills & Tech', icon: Cpu },
   { id: 'experience', label: 'Experience', icon: Briefcase },
   { id: 'beyond-tech', label: 'Beyond Tech', icon: HeartHandshake },

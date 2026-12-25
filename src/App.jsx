@@ -28,6 +28,7 @@ import AboutWindow from './components/windows/AboutWindow';
 import ProjectsFolder from './components/windows/ProjectsFolder';
 import ProjectDetailWindow from './components/windows/ProjectDetailWindow';
 import ResumeWindow from './components/windows/ResumeWindow';
+import ResumeOptionsWindow from './components/windows/ResumeOptionsWindow';
 import SkillsWindow from './components/windows/SkillsWindow';
 import ExperienceWindow from './components/windows/ExperienceWindow';
 import BeyondTechWindow from './components/windows/BeyondTechWindow';
@@ -44,8 +45,8 @@ import BeyondTechWindow from './components/windows/BeyondTechWindow';
  */
 const DESKTOP_ICONS = [
   { id: 'about', label: 'About Me', sublabel: 'Profile', icon: User, accent: 'cyan' },
-  { id: 'projects', label: 'Projects', sublabel: '2 Apps', icon: FolderGit2, accent: 'purple' },
-  { id: 'resume', label: 'Resume', sublabel: 'CV.pdf', icon: FileText, accent: 'cyan' },
+  { id: 'projects', label: 'Projects', sublabel: '5 Apps', icon: FolderGit2, accent: 'purple' },
+  { id: 'resume-prompt', label: 'Resume', sublabel: 'CV.pdf', icon: FileText, accent: 'cyan' },
   { id: 'skills', label: 'Skills', sublabel: 'Tech Stack', icon: Cpu, accent: 'pink' },
   { id: 'experience', label: 'Experience', sublabel: 'DAViSE', icon: Briefcase, accent: 'emerald' },
   { id: 'beyond-tech', label: 'Beyond Tech', sublabel: 'Interests', icon: HeartHandshake, accent: 'purple' },
@@ -174,6 +175,13 @@ export default function App() {
         return <AboutWindow onOpenWindow={openWindow} />;
       case 'projects':
         return <ProjectsFolder onOpenWindow={openWindow} />;
+      case 'resume-prompt':
+        return (
+          <ResumeOptionsWindow
+            onViewOnly={() => openWindow('resume')}
+            onClose={() => closeWindow('resume-prompt')}
+          />
+        );
       case 'resume':
         return <ResumeWindow />;
       case 'skills':
@@ -182,8 +190,11 @@ export default function App() {
         return <ExperienceWindow />;
       case 'beyond-tech':
         return <BeyondTechWindow />;
-      case 'project-aegis':
+      case 'project-supplychain':
+      case 'project-forensics':
       case 'project-sanskriti':
+      case 'project-aegis':
+      case 'project-drowsiness':
         return <ProjectDetailWindow projectId={id} />;
       default:
         return null;
@@ -285,7 +296,7 @@ export default function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => openWindow('resume')}
+                    onClick={() => openWindow('resume-prompt')}
                     className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
                   >
                     Resume
@@ -413,6 +424,7 @@ export default function App() {
                   accent={meta.accent}
                   defaultPos={meta.defaultPos}
                   width={meta.width}
+                  height={meta.height}
                   zIndex={win.zIndex}
                   isFocused={activeWindowId === win.id}
                   isMinimized={win.minimized}

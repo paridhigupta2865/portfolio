@@ -139,10 +139,10 @@ export default function AboutWindow({ onOpenWindow }) {
         </button>
         <button
           type="button"
-          onClick={() => onOpenWindow('resume')}
+          onClick={() => onOpenWindow('resume-prompt')}
           className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-purple-400/40 dark:bg-purple-500/15 dark:text-purple-200 dark:hover:bg-purple-500/25"
         >
-          Open Full Resume →
+          Open Resume →
         </button>
       </div>
     </div>
